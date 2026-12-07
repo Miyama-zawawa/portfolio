@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="中澤慶晴のポートフォリオ。WVDBをはじめ、Webアプリの制作と登山支援の研究を紹介します。">
+<title>中澤 慶晴｜制作と研究</title>
+<style>
+:root{color-scheme:light;--paper:#f9f8f5;--ink:#242321;--quiet:#5b5751;--rule:#dfd9cf;--wine:#610601;--red:#f8dfd6;--sans:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 var(--sans)}a{color:inherit;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:2px solid #ad4f28;outline-offset:5px}svg{display:block;width:100%;height:100%}[id]{scroll-margin-top:2rem}.wrap{width:min(1120px,calc(100% - 4rem));margin-inline:auto}.skip{position:absolute;top:.5rem;left:.5rem;transform:translateY(-200%);padding:.5rem 1rem;background:white;z-index:1}.skip:focus{transform:none}
+.top{border-bottom:1px solid var(--rule)}.top .wrap,.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}.brand{font-weight:780;text-decoration:none;white-space:nowrap}.top nav{display:flex;gap:1.4rem;font-size:.875rem}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline}
+.tag{font-size:.875rem;letter-spacing:.12em;font-weight:750;margin:0}.hero{margin-top:2.15rem;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1.04fr 1fr;min-height:440px;background:#4e1719;color:white;isolation:isolate}.hero-copy{padding:clamp(1.6rem,4.6vw,4.6rem);align-self:center}.hero .tag{color:#f7c2af}.hero h1{font-size:clamp(4.1rem,9vw,8.2rem);line-height:.89;letter-spacing:-.085em;margin:.18em 0 .25em;font-weight:850}.hero h2{font-size:clamp(1.22rem,2.6vw,1.75rem);line-height:1.45;margin:0}.hero p:not(.tag){color:#f6e8e3;margin:1rem 0 1.5rem;max-width:30em}.button{display:inline-block;padding:.68rem 1.05rem;border-radius:6px;background:var(--red);color:#4e1719;font-weight:750;text-decoration:none}.button:hover{background:#fff4ea}.art{position:relative;min-height:270px;background:#3d171a}.art svg{position:absolute;inset:0;object-fit:cover}.art-label{position:absolute;bottom:1.25rem;right:1.3rem;color:#f5d3c6;font-size:.8125rem;letter-spacing:.09em}
+.story{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.2rem,7vw,6rem);padding:3.15rem 0;border-bottom:1px solid var(--rule)}.story .tag,.section-title .tag,.card .tag{color:var(--wine)}h2{line-height:1.38;letter-spacing:-.035em}.story h2,.section-title h2{margin:.45rem 0 0;font-size:clamp(1.6rem,4.5vw,2.6rem)}.story p{margin:0}.story p+p{margin-top:1rem}.story-copy{color:var(--quiet);align-self:center}
+.work{padding:3.7rem 0}.section-title{margin-bottom:1.6rem}.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.card{background:#fff;border:1px solid var(--rule);border-radius:13px;padding:clamp(1.15rem,3vw,2rem)}.card h3{font-size:clamp(1.22rem,2.5vw,1.6rem);line-height:1.42;margin:.45rem 0 .8rem}.card p{margin:0;color:var(--quiet)}.card details{border-top:1px solid var(--rule);margin-top:1rem;padding-top:.72rem}.card summary{cursor:pointer;color:var(--wine);font-weight:680}.card details p{margin-top:.7rem}.profile{padding:2.3rem 0 3.2rem;border-top:1px solid var(--rule)}.profile h2{margin:.35rem 0 .35rem;font-size:clamp(1.65rem,4vw,2.4rem)}.profile p{margin:0;color:var(--quiet)}footer{border-top:1px solid var(--rule)}.foot{font-size:.875rem;color:var(--quiet)}
+@media(max-width:760px){.hero,.story{grid-template-columns:1fr}.hero{margin-top:1.35rem}.hero-copy{padding:2rem 1.5rem}.art{min-height:230px}.story{padding-block:2.5rem}.work{padding-block:2.6rem}}
+@media(max-width:540px){.wrap{width:calc(100% - 2rem)}.cards{grid-template-columns:1fr}.top nav{gap:.8rem}.art{min-height:190px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へ</a>
+<header class="top"><div class="wrap"><a class="brand" href="#top">中澤 慶晴</a><nav aria-label="サイト内メニュー"><a href="#works">制作・研究</a><a href="#profile">プロフィール</a></nav></div></header>
+<main class="wrap" id="main">
+<section class="hero" aria-labelledby="featured-title">
+<div class="hero-copy"><p class="tag">代表作 · WEBアプリ</p><h1 id="featured-title">WVDB</h1><h2>ワンダーフォーゲル部<br>活動記録データベース</h2><p>過去の山行と部員の活動実績を、次の企画に活かすためのWebアプリです。</p><a class="button" href="https://wangel-db.vercel.app/">WVDBの公開トップを見る</a></div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 540 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#f0aa92" opacity=".13"/></pattern><radialGradient id="glow"><stop stop-color="#a14330"/><stop offset="1" stop-color="#3d171a"/></radialGradient><path id="contour" d="M-150 310C-10 220 36 370 121 304S150 125 260 111 388 165 460 102 500 8 665 25"/></defs>
+<path fill="url(#glow)" d="M0 0h540v460H0z"/><path fill="url(#grid)" d="M0 0h540v460H0z"/>
+<g fill="none" stroke="#eeb39c" stroke-width="1.1" opacity=".45">
+<use href="#contour" y="-112"/><use href="#contour" y="-94"/><use href="#contour" y="-76"/><use href="#contour" y="-58"/><use href="#contour" y="-40"/><use href="#contour" y="-22"/><use href="#contour" y="-4"/><use href="#contour" y="14"/><use href="#contour" y="32"/><use href="#contour" y="50"/><use href="#contour" y="68"/><use href="#contour" y="86"/><use href="#contour" y="104"/><use href="#contour" y="122"/><use href="#contour" y="140"/><use href="#contour" y="158"/><use href="#contour" y="176"/>
+</g>
+<path d="M87 352l31-38 23-10 27-48 34-4 21-52 22-12 41 29 19-10 25-50 24 7 30-27 31-4 30-45" fill="none" stroke="#ffe1b6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#ffe1b6" stroke="#4e1719" stroke-width="3"><circle cx="87" cy="352" r="7"/><circle cx="223" cy="200" r="6"/><circle cx="330" cy="157" r="6"/><circle cx="445" cy="88" r="8"/></g>
+</svg><span class="art-label">山行ルートのイメージ</span></div>
+</section>
+<section class="story" aria-labelledby="story-title">
+<div><p class="tag">WVDBが生まれた背景</p><h2 id="story-title">過去の山行を、<br>次の計画に。</h2></div>
+<div class="story-copy"><p>計画書が散在し、誰がどの山行を経験したかを確認するには、部員の記憶に頼ることがありました。</p><p>そこで、活動の記録と部員ごとの実績をひとつのデータベースにまとめました。過去の活動から候補を探したり、計画審査の際に参加者の経験を確認したりするのに使えます。</p></div>
+</section>
+<section id="works" class="work" aria-labelledby="works-title">
+<header class="section-title"><p class="tag">WORKS &amp; RESEARCH</p><h2 id="works-title">その他の制作・研究</h2></header>
+<!-- 制作や研究を追加する場合は article.card を複製してください。 -->
+<div class="cards">
+<article class="card"><p class="tag">制作 · WEBアプリ</p><h3>装備貸出管理アプリ</h3><p>部の共同装備の貸出・返却を、入力が煩雑だったExcelからWebアプリに移行しました。</p><details><summary>制作の詳細</summary><p>貸出・返却の操作と、利用状況・履歴の確認をひとつにまとめました。返却時に迷わないよう、ホーム画面の一覧からも返却できるようにしています。</p></details></article>
+<article class="card"><p class="tag">研究 · 卒業研究</p><h3>登山者ごとに異なる歩行ペースの予測</h3><p>GPXの歩行記録を使い、登山者の歩行特性に応じて到着時刻を予測する方法を研究しています。</p><details><summary>研究の詳細</summary><p>登りと下りの違いや、休憩と移動をどう区別するかを検討しています。予測を、登山中の予定確認にどう役立てられるかも研究のテーマです。</p></details></article>
+</div>
+</section>
+<section id="profile" class="profile" aria-labelledby="profile-title"><p class="tag">PROFILE</p><h2 id="profile-title">中澤 慶晴</h2><p>東京学芸大学 教育支援課程 情報教育コース</p></section>
+</main>
+<footer><div class="wrap foot"><span>中澤 慶晴</span><a href="#top">ページ上部へ</a></div></footer>
+</body>
+</html>
