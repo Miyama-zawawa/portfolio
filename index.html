@@ -3,51 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="中澤慶晴のポートフォリオ。WVDBをはじめ、Webアプリの制作と登山支援の研究を紹介します。">
-<title>中澤 慶晴｜制作と研究</title>
+<meta name="description" content="中澤慶晴のポートフォリオ。山のこと、ワンダーフォーゲル部の運営、登山支援の研究。">
+<title>中澤 慶晴｜課題解決にITを</title>
 <style>
-:root{color-scheme:light;--paper:#f9f8f5;--ink:#242321;--quiet:#5b5751;--rule:#dfd9cf;--wine:#610601;--red:#f8dfd6;--sans:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 var(--sans)}a{color:inherit;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:2px solid #ad4f28;outline-offset:5px}svg{display:block;width:100%;height:100%}[id]{scroll-margin-top:2rem}.wrap{width:min(1120px,calc(100% - 4rem));margin-inline:auto}.skip{position:absolute;top:.5rem;left:.5rem;transform:translateY(-200%);padding:.5rem 1rem;background:white;z-index:1}.skip:focus{transform:none}
-.top{border-bottom:1px solid var(--rule)}.top .wrap,.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}.brand{font-weight:780;text-decoration:none;white-space:nowrap}.top nav{display:flex;gap:1.4rem;font-size:.875rem}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline}
-.tag{font-size:.875rem;letter-spacing:.12em;font-weight:750;margin:0}.hero{margin-top:2.15rem;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1.04fr 1fr;min-height:440px;background:#4e1719;color:white;isolation:isolate}.hero-copy{padding:clamp(1.6rem,4.6vw,4.6rem);align-self:center}.hero .tag{color:#f7c2af}.hero h1{font-size:clamp(4.1rem,9vw,8.2rem);line-height:.89;letter-spacing:-.085em;margin:.18em 0 .25em;font-weight:850}.hero h2{font-size:clamp(1.22rem,2.6vw,1.75rem);line-height:1.45;margin:0}.hero p:not(.tag){color:#f6e8e3;margin:1rem 0 1.5rem;max-width:30em}.button{display:inline-block;padding:.68rem 1.05rem;border-radius:6px;background:var(--red);color:#4e1719;font-weight:750;text-decoration:none}.button:hover{background:#fff4ea}.art{position:relative;min-height:270px;background:#3d171a}.art svg{position:absolute;inset:0;object-fit:cover}.art-label{position:absolute;bottom:1.25rem;right:1.3rem;color:#f5d3c6;font-size:.8125rem;letter-spacing:.09em}
-.story{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.2rem,7vw,6rem);padding:3.15rem 0;border-bottom:1px solid var(--rule)}.story .tag,.section-title .tag,.card .tag{color:var(--wine)}h2{line-height:1.38;letter-spacing:-.035em}.story h2,.section-title h2{margin:.45rem 0 0;font-size:clamp(1.6rem,4.5vw,2.6rem)}.story p{margin:0}.story p+p{margin-top:1rem}.story-copy{color:var(--quiet);align-self:center}
-.work{padding:3.7rem 0}.section-title{margin-bottom:1.6rem}.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.card{background:#fff;border:1px solid var(--rule);border-radius:13px;padding:clamp(1.15rem,3vw,2rem)}.card h3{font-size:clamp(1.22rem,2.5vw,1.6rem);line-height:1.42;margin:.45rem 0 .8rem}.card p{margin:0;color:var(--quiet)}.card details{border-top:1px solid var(--rule);margin-top:1rem;padding-top:.72rem}.card summary{cursor:pointer;color:var(--wine);font-weight:680}.card details p{margin-top:.7rem}.profile{padding:2.3rem 0 3.2rem;border-top:1px solid var(--rule)}.profile h2{margin:.35rem 0 .35rem;font-size:clamp(1.65rem,4vw,2.4rem)}.profile p{margin:0;color:var(--quiet)}footer{border-top:1px solid var(--rule)}.foot{font-size:.875rem;color:var(--quiet)}
-@media(max-width:760px){.hero,.story{grid-template-columns:1fr}.hero{margin-top:1.35rem}.hero-copy{padding:2rem 1.5rem}.art{min-height:230px}.story{padding-block:2.5rem}.work{padding-block:2.6rem}}
-@media(max-width:540px){.wrap{width:calc(100% - 2rem)}.cards{grid-template-columns:1fr}.top nav{gap:.8rem}.art{min-height:190px}}
+:root{
+  color-scheme:light;
+  --paper:#f8f6ef;--ink:#242420;--muted:#56574f;--line:#c8c4b6;--accent:#610601;
+  --serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
+  --sans:"Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif;
+  --label:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.95 var(--sans)}
+a{color:var(--accent);text-underline-offset:.3em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+[id]{scroll-margin-top:1.3rem}
+.wrap{width:min(1240px,calc(100% - 100px));margin-inline:auto}
+.skip{position:absolute;top:0;left:0;transform:translateY(-120%);background:var(--paper);padding:.4rem 1rem;z-index:1}
+.skip:focus{transform:translateY(0)}
+.masthead{border-bottom:1px solid var(--line)}
+.mast-inner{min-height:61px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.mast-title,.eyebrow,.caption-index,.number{font:500 .81rem/1.4 var(--label);letter-spacing:.16em}
+.mast-title{color:var(--ink);text-decoration:none;white-space:nowrap}
+.mast-title span{color:var(--accent);margin-right:.75em}
+nav{display:flex;gap:clamp(.8rem,2.2vw,2.3rem)}
+nav a{font-size:.875rem;color:var(--ink);white-space:nowrap;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.cover{padding-top:1.35rem}
+figure{margin:0}
+.cover-art{position:relative;background:#d9dfd2;overflow:hidden}
+.cover-art svg,.cover-art img{width:100%;height:clamp(345px,39vw,540px);display:block}
+.cover-art img{object-fit:cover;object-position:var(--cover-focus,50% 50%)}
+.art-label{position:absolute;top:1.25rem;left:1.25rem;background:var(--paper);color:var(--ink);padding:.4rem .7rem;font:600 .75rem/1.4 var(--label);letter-spacing:.14em}
+.caption{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;margin-top:.6rem;color:var(--muted);font-size:.8rem;line-height:1.6}
+.caption-index{color:var(--accent);flex:none}
+.cover-copy{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px solid var(--accent);padding:clamp(1.3rem,3vw,2.35rem) 0 .95rem}
+h1,h2,h3,.motto,.lead{font-family:var(--serif)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.65rem,3.8vw,3.4rem);line-height:1.25;letter-spacing:.09em}
+.motto{font-weight:700;font-size:clamp(1.16rem,2.2vw,2rem);letter-spacing:.07em;white-space:nowrap}
+.chapter{padding:clamp(3.8rem,7vw,6.9rem) 0;border-bottom:1px solid var(--line)}
+.chapter-title{margin-bottom:clamp(1.35rem,3vw,2.8rem)}
+.chapter-label{display:flex;align-items:center;gap:.9rem;color:var(--accent);margin-bottom:.55rem}
+.chapter-label::after{content:"";height:1px;width:46px;background:var(--accent)}
+.number{font-size:.95rem}
+h2{font-size:clamp(2rem,5vw,4rem);line-height:1.25;letter-spacing:.01em;overflow-wrap:anywhere}
+h3{font-size:clamp(1.2rem,2.15vw,1.75rem);line-height:1.45;margin:.4rem 0 .55rem}
+p+p{margin-top:.9rem}
+.lead{font-size:clamp(1.35rem,2.75vw,2.45rem);font-weight:700;line-height:1.55}
+.copy{max-width:41em}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,7vw,7rem);align-items:start}
+.about .lead{max-width:10em}
+.about .identity{font-size:.875rem;color:var(--muted);margin-top:1.05rem}
+.story-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.6rem,5vw,4.5rem);margin-top:2.45rem}
+.item{border-top:1px solid var(--accent);padding-top:1rem}
+.item p,.research-copy>p:not(.lead),.about .copy,.intro{color:var(--muted)}
+.item .eyebrow{color:var(--accent)}
+.item a{display:inline-block;margin-top:.55rem;font-weight:700}
+.equipment{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(.5rem,5vw,4.5rem);background:#efede4;padding:clamp(1.15rem,3vw,2.1rem);margin-top:2.5rem}
+details{border-top:1px solid var(--line);margin-top:1rem;padding-top:.65rem}
+summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+details p{padding-top:.65rem}
+.research .split{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}
+.research-copy .lead{margin-bottom:1.05rem}
+.research-copy .lead+p{margin-top:0}
+.route-drawing{display:block;width:100%;background:#e8ece2;border:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0 2.5rem;color:var(--muted);font-size:.875rem}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 44px)}
+  .split,.research .split,.equipment{grid-template-columns:1fr;gap:1.1rem}
+  .about .lead{max-width:none}.about .identity{margin-top:.5rem}
+  .research figure{margin-top:.55rem;max-width:31rem}
+}
+@media(max-width:510px){
+  .wrap{width:calc(100% - 32px)}
+  .mast-inner{min-height:53px;gap:.45rem}
+  .mast-title{font-size:.71rem;letter-spacing:.09em}.mast-title span{display:none}
+  nav{gap:.65rem}nav a{font-size:.8125rem}
+  .cover{padding-top:1rem}
+  .cover-art svg,.cover-art img{height:clamp(240px,72vw,360px)}
+  .cover-art img{object-position:var(--cover-focus-mobile,50% 50%)}
+  .art-label{top:.75rem;left:.75rem}
+  .caption{font-size:.75rem}
+  .cover-copy{align-items:flex-start}
+  .motto{padding-top:.1rem}
+  .story-pair{grid-template-columns:1fr;margin-top:1.7rem}
+  .equipment{gap:.45rem;margin-top:1.6rem}
+}
+@media(max-width:350px){
+  .mast-inner{flex-wrap:wrap;justify-content:flex-start;padding-block:.5rem}
+  .cover-copy{flex-wrap:wrap}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body id="top">
-<a class="skip" href="#main">本文へ</a>
-<header class="top"><div class="wrap"><a class="brand" href="#top">中澤 慶晴</a><nav aria-label="サイト内メニュー"><a href="#works">制作・研究</a><a href="#profile">プロフィール</a></nav></div></header>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="masthead"><div class="wrap mast-inner">
+  <a class="mast-title" href="#top"><span aria-hidden="true">◆</span>FIELD NOTES</a>
+  <nav aria-label="章の目次"><a href="#profile">私について</a><a href="#works">部の運営</a><a href="#research">研究</a></nav>
+</div></header>
 <main class="wrap" id="main">
-<section class="hero" aria-labelledby="featured-title">
-<div class="hero-copy"><p class="tag">代表作 · WEBアプリ</p><h1 id="featured-title">WVDB</h1><h2>ワンダーフォーゲル部<br>活動記録データベース</h2><p>過去の山行と部員の活動実績を、次の企画に活かすためのWebアプリです。</p><a class="button" href="https://wangel-db.vercel.app/">WVDBの公開トップを見る</a></div>
-<div class="art" aria-hidden="true">
-<svg viewBox="0 0 540 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs><pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#f0aa92" opacity=".13"/></pattern><radialGradient id="glow"><stop stop-color="#a14330"/><stop offset="1" stop-color="#3d171a"/></radialGradient><path id="contour" d="M-150 310C-10 220 36 370 121 304S150 125 260 111 388 165 460 102 500 8 665 25"/></defs>
-<path fill="url(#glow)" d="M0 0h540v460H0z"/><path fill="url(#grid)" d="M0 0h540v460H0z"/>
-<g fill="none" stroke="#eeb39c" stroke-width="1.1" opacity=".45">
-<use href="#contour" y="-112"/><use href="#contour" y="-94"/><use href="#contour" y="-76"/><use href="#contour" y="-58"/><use href="#contour" y="-40"/><use href="#contour" y="-22"/><use href="#contour" y="-4"/><use href="#contour" y="14"/><use href="#contour" y="32"/><use href="#contour" y="50"/><use href="#contour" y="68"/><use href="#contour" y="86"/><use href="#contour" y="104"/><use href="#contour" y="122"/><use href="#contour" y="140"/><use href="#contour" y="158"/><use href="#contour" y="176"/>
-</g>
-<path d="M87 352l31-38 23-10 27-48 34-4 21-52 22-12 41 29 19-10 25-50 24 7 30-27 31-4 30-45" fill="none" stroke="#ffe1b6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<g fill="#ffe1b6" stroke="#4e1719" stroke-width="3"><circle cx="87" cy="352" r="7"/><circle cx="223" cy="200" r="6"/><circle cx="330" cy="157" r="6"/><circle cx="445" cy="88" r="8"/></g>
-</svg><span class="art-label">山行ルートのイメージ</span></div>
-</section>
-<section class="story" aria-labelledby="story-title">
-<div><p class="tag">WVDBが生まれた背景</p><h2 id="story-title">過去の山行を、<br>次の計画に。</h2></div>
-<div class="story-copy"><p>計画書が散在し、誰がどの山行を経験したかを確認するには、部員の記憶に頼ることがありました。</p><p>そこで、活動の記録と部員ごとの実績をひとつのデータベースにまとめました。過去の活動から候補を探したり、計画審査の際に参加者の経験を確認したりするのに使えます。</p></div>
-</section>
-<section id="works" class="work" aria-labelledby="works-title">
-<header class="section-title"><p class="tag">WORKS &amp; RESEARCH</p><h2 id="works-title">その他の制作・研究</h2></header>
-<!-- 制作や研究を追加する場合は article.card を複製してください。 -->
-<div class="cards">
-<article class="card"><p class="tag">制作 · WEBアプリ</p><h3>装備貸出管理アプリ</h3><p>部の共同装備の貸出・返却を、入力が煩雑だったExcelからWebアプリに移行しました。</p><details><summary>制作の詳細</summary><p>貸出・返却の操作と、利用状況・履歴の確認をひとつにまとめました。返却時に迷わないよう、ホーム画面の一覧からも返却できるようにしています。</p></details></article>
-<article class="card"><p class="tag">研究 · 卒業研究</p><h3>登山者ごとに異なる歩行ペースの予測</h3><p>GPXの歩行記録を使い、登山者の歩行特性に応じて到着時刻を予測する方法を研究しています。</p><details><summary>研究の詳細</summary><p>登りと下りの違いや、休憩と移動をどう区別するかを検討しています。予測を、登山中の予定確認にどう役立てられるかも研究のテーマです。</p></details></article>
-</div>
-</section>
-<section id="profile" class="profile" aria-labelledby="profile-title"><p class="tag">PROFILE</p><h2 id="profile-title">中澤 慶晴</h2><p>東京学芸大学 教育支援課程 情報教育コース</p></section>
+  <section class="cover" aria-labelledby="cover-name">
+    <figure>
+      <div class="cover-art">
+        <!-- 本番では SVG と仮ラベルを picture/img に変更。必要に応じてスマホ用の別カットを picture で指定する。 -->
+        <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2=".17" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b9cabf"/><stop offset=".85" stop-color="#e9e5d1"/></linearGradient>
+          <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#7d8f80"/><stop offset="1" stop-color="#3e5548"/></linearGradient>
+          <pattern id="engrave" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(23)"><path d="M0 0v6" stroke="#262b23" stroke-width="1" opacity=".24"/></pattern>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+        </defs>
+        <rect width="1200" height="500" fill="url(#sky)"/>
+        <circle cx="705" cy="120" r="56" fill="#eee5bf" opacity=".85"/>
+        <path d="M0 196Q144 154 327 194T670 203 972 176 1200 194M0 222Q191 185 339 223T703 224 980 199 1200 213" fill="none" stroke="#f6efdc" stroke-width="3" opacity=".6"/>
+        <path d="M0 333l115-77 54 29 78-70 80 46 115-87 62 69 67-46 49 25 117-68 70 93 83-70 117 80 103-52 90 72v223H0z" fill="#a7b4a3"/>
+        <path d="M0 384l136-70 69-67 57 42 68-89 48-23 60-67 35 35 43 28 52 62 41 39 70-38 28 10 94 73 103-45 44 24 73-61 179 92v171H0z" fill="url(#rock)"/>
+        <path d="m438 110-31 75-29 14-31 66-20 20 51-24 33-43 25 27 12 70 53 36 61 9-21-63-25-78-43-74z" fill="#354a41" opacity=".66"/>
+        <path d="m330 200 48-23 60-67-27 62-30 19-23 37-12-12-44 36z" fill="#dddac3"/>
+        <path d="m438 110 35 35 43 28 43 55-38-29-23-9-26-27-15-3z" fill="#bdc2ab"/>
+        <path d="M0 384l136-70 69-67 57 42 68-89 48-23 60-67 35 35 43 28 52 62 41 39 70-38 28 10 94 73 103-45 44 24 73-61 179 92v171H0z" fill="url(#engrave)"/>
+        <path d="M0 430l129-77 107 26 131-37 118 44 73-35 80 28 127-25 113-56 63 52 95 30 164-69v189H0z" fill="#465d4e"/>
+        <path d="M0 458l144-38 125 16 76-28 116 28 111-43 54-16 69-9 49 20 67 49 100-18 124 28 165-24v77H0z" fill="#2d4236"/>
+        <path d="M326 500q106-32 172-56t126-58q41-19 73-18" fill="none" stroke="#9da48d" stroke-width="5" opacity=".75"/>
+        <g transform="translate(671 278)" stroke="#202a23" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m18 45-3 28-5 17m10-42 10 24 3 17" fill="none" stroke-width="6"/>
+          <path d="m8 89 7 0m17 0h8" stroke-width="4"/>
+          <path d="M13 15q-10 1-11 15l-2 17 13 3 5-30z" fill="#a99b6e" stroke-width="2"/>
+          <path d="m15 17 13-1 1 30-16 5-3-8z" fill="#77614d" stroke-width="2"/>
+          <circle cx="22" cy="8" r="7" fill="#c4ac82" stroke-width="1.5"/>
+          <path d="M15 8q-1-10 11-7l5 5z" fill="#28352b" stroke-width="1.5"/>
+          <path d="m25 20 10 15 6 7m0-2-4 46" fill="none" stroke-width="2.7"/>
+        </g>
+        <rect width="1200" height="500" filter="url(#grain)" opacity=".10" style="mix-blend-mode:multiply"/>
+        </svg>
+        <span class="art-label">COVER PHOTO / 仮</span>
+      </div>
+      <figcaption class="caption"><span>山並みと登山者の仮イラスト。表紙は本人の登山写真に差し替え予定。</span><span class="caption-index">COVER</span></figcaption>
+    </figure>
+    <div class="cover-copy"><h1 id="cover-name">中澤 慶晴</h1><p class="motto">課題解決にITを</p></div>
+  </section>
+
+  <section id="profile" class="chapter about" aria-labelledby="about-title">
+    <header class="chapter-title"><div class="chapter-label"><span class="number">01</span><span class="eyebrow">ABOUT</span></div><h2 id="about-title">私について</h2></header>
+    <div class="split">
+      <div><p class="lead">山に行くのが好きです。</p><p class="identity">東京学芸大学 教育支援課程 情報教育コース</p></div>
+      <div class="copy">
+        <p>小学4年生のときに山に登ったのが楽しくて、そのことを今でもよく覚えています。両親がワンダーフォーゲル部出身だったこともあって、私も大学でワンゲル部に入りました。</p>
+        <p>最初は、自然の中に身を置いたり、行ったことのない土地を訪ねたりするのが楽しみでした。今は、仲間と過ごす時間や山で食べるごはん、難しいルートに挑戦することも楽しみです。</p>
+        <p>何かを作る楽しさを知ったのは、中学で友達とYouTubeの動画を作ったときです。高校では先生にExcelで座席表を作るのを任されて、「作るのが楽しい」から「人の役に立つものを作りたい」へと関心が広がりました。大学では、部で使うWebアプリや動画教材を作っています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="chapter" aria-labelledby="works-title">
+    <header class="chapter-title"><div class="chapter-label"><span class="number">02</span><span class="eyebrow">CLUB WORK</span></div><h2 id="works-title">部の運営を変える</h2></header>
+    <!-- この導入は仮。特定のエピソードを起点にするかは未決定。 -->
+    <p class="intro copy">ワンゲル部の主将になって、山行計画を審査するときのルールが散らばっていたことや、参加者の登山経験を確認するのに部員の記憶に頼る場面があることが気になりました。そこで、審査の進め方と、記録の残し方を並行して見直しました。</p>
+    <div class="story-pair">
+      <article class="item"><p class="eyebrow">01 / REVIEW</p><h3>審査制度を見直す</h3><p>ばらばらだった審査のルールを一つのマニュアルにまとめました。企画する人も審査する人も、まず同じ資料を見て、何を確認するかを揃えられるようにしました。</p></article>
+      <article class="item"><p class="eyebrow">02 / WEB APP</p><h3>ワンゲルDBを作る</h3><p>誰がどんな山行を経験したかを、記憶だけに頼らず確かめられるよう、活動記録と部員ごとの実績をまとめました。試作の段階から部員に紹介し、計画審査で参加者の経験を確認できることなどを伝えました。</p><a href="https://wangel-db.vercel.app/">ワンゲルDBの公開トップを見る</a></article>
+    </div>
+    <article class="equipment item">
+      <div><p class="eyebrow">ALSO / WEB APP</p><h3>装備貸出アプリ</h3></div>
+      <div><p>共同装備の貸出・返却は、ExcelからWebアプリに切り替えました。スマホでその場で記録でき、何が借りられていて、何が残っているかも分かりやすくなりました。</p><details><summary>制作の詳細</summary><p>貸出・返却の操作と、利用状況・履歴の確認を一つにまとめました。返却時に迷わないよう、ホーム画面の一覧からも返却できるようにしています。</p></details></div>
+    </article>
+  </section>
+
+  <section id="research" class="chapter research" aria-labelledby="research-title">
+    <header class="chapter-title"><div class="chapter-label"><span class="number">03</span><span class="eyebrow">RESEARCH</span></div><h2 id="research-title">登山支援の研究</h2></header>
+    <div class="split">
+      <div class="research-copy">
+        <p class="lead">山で判断に迷ったとき、<br>もう一つの手がかりがあったら。</p>
+        <p>部の山行でも、歩くペースを見ながら、このまま進んで予定どおりに着けるか、自分で判断しなければならない場面があります。そんなとき、感覚だけでは分かりにくいことを、客観的な情報で補えないかと考えています。</p>
+        <p>今は、GPSで記録した登山ルートや歩行データを使って、登山者一人ひとりの歩き方やペースに合わせて到着時刻を予測する方法を研究しています。</p>
+        <details><summary>研究の詳細</summary><p>登りと下りの違いや、休憩と移動をどう区別するかを検討しています。予測を、登山中の予定確認にどう役立てられるかも研究のテーマです。</p></details>
+      </div>
+      <figure>
+        <svg class="route-drawing" viewBox="0 0 460 306" role="img" aria-label="等高線を背景に描いた架空の登山ルート">
+          <defs>
+            <pattern id="map-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0v25" fill="none" stroke="#abb2a0" stroke-opacity=".45"/></pattern>
+            <path id="contour" d="M-55 198C18 188 82 207 127 172S165 59 243 72s109 42 155 14 57-47 112-39"/>
+          </defs>
+          <path d="M0 0h460v306H0z" fill="url(#map-grid)"/>
+          <g fill="none" stroke="#808c70" stroke-opacity=".65">
+            <use href="#contour" y="-85"/><use href="#contour" y="-65"/><use href="#contour" y="-45"/><use href="#contour" y="-25"/><use href="#contour" y="-5"/><use href="#contour" y="15"/><use href="#contour" y="35"/><use href="#contour" y="55"/><use href="#contour" y="75"/><use href="#contour" y="95"/><use href="#contour" y="115"/><use href="#contour" y="135"/>
+          </g>
+          <path d="m77 242 40-33 28-8 26-37 35 5 22-43 28-14 22 13 22-8 27-42 52-9" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="var(--paper)" stroke="var(--accent)" stroke-width="2"><circle cx="77" cy="242" r="5"/><circle cx="228" cy="126" r="5"/><circle cx="379" cy="66" r="5"/></g>
+        </svg>
+        <figcaption class="caption"><span>歩行記録のイメージ。実測データや予測結果ではありません。</span><span class="caption-index">GPX</span></figcaption>
+      </figure>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap foot"><span>中澤 慶晴</span><a href="#top">ページ上部へ</a></div></footer>
+<footer class="wrap foot"><span>中澤 慶晴</span><a href="#top">ページ上部へ</a></footer>
 </body>
 </html>
